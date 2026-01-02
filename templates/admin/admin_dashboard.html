@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+{% block content %}
+<section class="admin-dashboard">
+    <div class="container">
+        <h1><i class="fas fa-cog"></i> Admin Dashboard</h1>
+
+        <div class="admin-stats">
+            <div class="stat-card-admin">
+                <i class="fas fa-users"></i>
+                <div>
+                    <h3>{{ stats.total_users }}</h3>
+                    <p>Total Users</p>
+                </div>
+            </div>
+            <div class="stat-card-admin">
+                <i class="fas fa-shopping-bag"></i>
+                <div>
+                    <h3>{{ stats.total_orders }}</h3>
+                    <p>Total Orders</p>
+                </div>
+            </div>
+            <div class="stat-card-admin">
+                <i class="fas fa-utensils"></i>
+                <div>
+                    <h3>{{ stats.total_menu_items }}</h3>
+                    <p>Menu Items</p>
+                </div>
+            </div>
+            <div class="stat-card-admin">
+                <i class="fas fa-dollar-sign"></i>
+                <div>
+                    <h3>₹{{ "%.2f"|format(stats.total_revenue) }}</h3>
+                    <p>Total Revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <a href="{{ url_for('manage_users') }}" class="action-card">
+                <i class="fas fa-users-cog"></i>
+                <span>Manage Users</span>
+            </a>
+            <a href="{{ url_for('manage_menu') }}" class="action-card">
+                <i class="fas fa-book-open"></i>
+                <span>Manage Menu</span>
+            </a>
+        </div>
+
+        <!-- AI Model Status -->
+        <div class="admin-section">
+            <h2><i class="fas fa-robot"></i> AI Model Status</h2>
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px;">
+                <p>🤖 KNN Recommender: {% if stats.model_status.knn_recommender %}<span style="color: green;">✅ Loaded</span>{% else %}<span style="color: red;">❌ Not Found</span>{% endif %}</p>
+                <p>🤖 Rating Predictor: {% if stats.model_status.rating_predictor %}<span style="color: green;">✅ Loaded</span>{% else %}<span style="color: red;">❌ Not Found</span>{% endif %}</p>
+                <p>🤖 Category Predictor: {% if stats.model_status.category_predictor %}<span style="color: green;">✅ Loaded</span>{% else %}<span style="color: red;">❌ Not Found</span>{% endif %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

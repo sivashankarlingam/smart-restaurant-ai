@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Menu - Smart Restaurant{% endblock %}
+{% block content %}
+<section class="menu-section">
+    <div class="container">
+        <div class="menu-header fade-in">
+            <h1><i class="fas fa-book-open"></i> Our Menu</h1>
+            <p>Browse our delicious selection with AI recommendations</p>
+        </div>
+
+        <div class="menu-grid">
+            {% for item in menu_items %}
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="{{ item.image_url }}" alt="{{ item.name }}" style="background: linear-gradient(135deg, #f093fb, #f5576c); height: 200px; width: 100%; object-fit: cover;">
+                </div>
+                <div class="menu-details">
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.description }}</p>
+                    <div class="menu-footer">
+                        <span class="price">₹{{ "%.2f"|format(item.price) }}</span>
+                        <a href="{{ url_for('place_order') }}" class="btn btn-sm">Order</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

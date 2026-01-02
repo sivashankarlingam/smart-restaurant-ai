@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Smart Restaurant{% endblock %}
+{% block content %}
+<section class="dashboard">
+    <div class="container">
+        <div class="dashboard-header fade-in">
+            <h1>Welcome, {{ current_user.username }}!</h1>
+            <p>Your personalized dining dashboard with AI recommendations</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-cards">
+            <div class="stat-card-mini">
+                <i class="fas fa-shopping-bag"></i>
+                <div class="stat-info">
+                    <h3>{{ orders|length }}</h3>
+                    <p>Recent Orders</p>
+                </div>
+            </div>
+            <div class="stat-card-mini">
+                <i class="fas fa-star"></i>
+                <div class="stat-info">
+                    <h3>{{ recommendations|length }}</h3>
+                    <p>AI Recommendations</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Recommendations -->
+        <div class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-brain"></i> AI Recommendations For You</h2>
+                <a href="{{ url_for('menu') }}" class="btn btn-primary">View Full Menu</a>
+            </div>
+            <div class="recommendations-grid">
+                {% if recommendations %}
+                    {% for item in recommendations %}
+                    <div class="menu-card">
+                        <div class="menu-image">
+                            <img src="{{ item.image_url }}" alt="{{ item.name }}" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <span class="badge badge-ai">🤖 AI Pick</span>
+                        </div>
+                        <div class="menu-details">
+                            <h3>{{ item.name }}</h3>
+                            <p>{{ item.description }}</p>
+                            <div class="menu-footer">
+                                <span class="price">₹{{ "%.2f"|format(item.price) }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-robot"></i>
+                        <p>Start ordering to get personalized AI recommendations!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-history"></i> Recent Orders</h2>
+            </div>
+            <div class="orders-list">
+                {% if orders %}
+                    {% for order in orders %}
+                    <div class="order-card">
+                        <div class="order-header">
+                            <h3>Order #{{ order._id }}</h3>
+                            <span class="badge badge-{{ order.status }}">{{ order.status|capitalize }}</span>
+                        </div>
+                        <div class="order-footer">
+                            <span class="order-total">₹{{ "%.2f"|format(order.total_amount) }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>No orders yet. Start ordering now!</p>
+                        <a href="{{ url_for('menu') }}" class="btn btn-primary">Browse Menu</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

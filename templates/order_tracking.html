@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Order Tracking - Smart Restaurant{% endblock %}
+{% block content %}
+<section class="tracking-section">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h1>Track Your Order</h1>
+        <div class="order-details-card">
+            <h2>Order #{{ order._id }}</h2>
+            <p><strong>Status:</strong> {{ order.status|capitalize }}</p>
+            <p><strong>Total:</strong> ₹{{ "%.2f"|format(order.total_amount) }}</p>
+            <h3>Items:</h3>
+            <ul>
+                {% for item in order['items'] %}
+                <li>{{ item.quantity }}x {{ item.name }} - ₹{{ "%.2f"|format(item.subtotal) }}</li>
+                {% endfor %}
+            </ul>
+            <p><strong>Delivery Address:</strong> {{ order.delivery_address }}</p>
+
+            {% if order.status == 'delivered' %}
+                {% if not order.feedback %}
+                <div class="feedback-section mt-4">
+                    <h4>Provide Feedback</h4>
+                    <form method="POST" action="{{ url_for('order_tracking', order_id=order._id) }}">
+                        <div class="mb-3">
+                            <label class="form-label">How was your order?</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" value="excellent" id="excellent" required>
+                                <label class="form-check-label" for="excellent">Excellent</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" value="good" id="good">
+                                <label class="form-check-label" for="good">Good</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" value="average" id="average">
+                                <label class="form-check-label" for="average">Average</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" value="bad" id="bad">
+                                <label class="form-check-label" for="bad">Bad</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comments (optional)</label>
+                            <textarea class="form-control" name="comment" rows="3" placeholder="Tell us more about your experience..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="feedback-section mt-4">
+                    <h4>Your Feedback</h4>
+                    <p><strong>Rating:</strong> {{ order.feedback.text_rating|capitalize }} ({{ order.feedback.rating }}/5)</p>
+                    {% if order.feedback.comment %}
+                    <p><strong>Comment:</strong> {{ order.feedback.comment }}</p>
+                    {% endif %}
+                    <p><small>Submitted on: {{ order.feedback.submitted_at.strftime('%Y-%m-%d %H:%M') }}</small></p>
+                </div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Place Order - Smart Restaurant{% endblock %}
+{% block content %}
+<section class="order-section">
+    <div class="container">
+        <h1>Place Your Order</h1>
+        <form method="POST" class="order-form">
+            <div class="order-items">
+                <h2>Select Items</h2>
+                {% for item in menu_items %}
+                <div class="order-item-card">
+                    <div class="order-item-image">
+                        <img src="{{ item.image_url }}" alt="{{ item.name }}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                    </div>
+                    <label class="checkbox">
+                        <input type="checkbox" class="item-checkbox" data-id="{{ item._id }}" data-price="{{ item.price }}" data-name="{{ item.name }}">
+                        <span>{{ item.name }} - ₹{{ "%.2f"|format(item.price) }}</span>
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div id="selectedItems"></div>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Total:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                </div>
+                <textarea name="address" placeholder="Delivery Address" required></textarea>
+                <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+            </div>
+            <div id="hiddenInputs"></div>
+        </form>
+    </div>
+</section>
+<script src="{{ url_for('static', filename='js/orders.js') }}"></script>
+{% endblock %}

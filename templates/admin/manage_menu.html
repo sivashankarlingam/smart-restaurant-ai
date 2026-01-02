@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Manage Menu{% endblock %}
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <h1><i class="fas fa-book-open"></i> Manage Menu</h1>
+        <div class="add-menu-form" style="background: #f8f9fa; padding: 2rem; border-radius: 10px; margin-bottom: 2rem;">
+            <h3>Add New Menu Item</h3>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Name:</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Description:</label>
+                    <textarea name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹):</label>
+                    <input type="number" step="0.01" name="price" required>
+                </div>
+                <div class="form-group">
+                    <label>Category:</label>
+                    <select name="category" required>
+                        <option value="Starters">Starters</option>
+                        <option value="Main Course">Main Course</option>
+                        <option value="Desserts">Desserts</option>
+                        <option value="Beverages">Beverages</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Image Upload (or URL):</label>
+                    <input type="file" name="image_file" accept="image/*">
+                    <input type="url" name="image_url" placeholder="Or enter image URL: https://example.com/image.jpg">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Item</button>
+            </form>
+        </div>
+
+        <div class="menu-admin-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            {% for item in menu_items %}
+            <div class="menu-admin-card" style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                <div style="height: 200px; background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                    <img src="{{ item.image_url }}" alt="{{ item.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3>{{ item.name }}</h3>
+                    <p style="color: #666; margin-bottom: 1rem;">{{ item.description }}</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <span style="font-size: 1.3rem; font-weight: 700; color: #FF6B6B;">₹{{ "%.2f"|format(item.price) }}</span>
+                        <span style="background: #e3f2fd; padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.85rem;">{{ item.category }}</span>
+                    </div>
+                    <form method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete {{ item.name }}?');">
+                        <input type="hidden" name="delete_id" value="{{ item._id }}">
+                        <button type="submit" class="btn btn-danger btn-sm" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Delete</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
